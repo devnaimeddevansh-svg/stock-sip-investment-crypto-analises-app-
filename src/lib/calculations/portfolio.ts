@@ -72,10 +72,7 @@ export function calculateHoldingMetrics(
 export function calculatePortfolioSummary(
   holdings: HoldingInput[]
 ): PortfolioSummary {
-  const metrics = holdings.map((h) => {
-    const m = calculateHoldingMetrics(h, 0);
-    return m;
-  });
+  const metrics = holdings.map((h) => calculateHoldingMetrics(h));
 
   const totalValue = metrics.reduce((sum, m) => sum + m.currentValue, 0);
   const totalInvested = metrics.reduce((sum, m) => sum + m.investedAmount, 0);
